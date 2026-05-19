@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        body{
+             background-image: url(fundo.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+height: 100vh;
+
+        
+            
+            
+
+
+        }
+               .painel{
+            margin: auto;
+            
+            
+            width: 500px;
+            height: 500px;
+            border-radius: 20px;
+            text-align: center;
+            padding-top: 50px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;}
+
+            #m{
+                background-color: pink;
+                height: 40px;
+                width: 80px;
+            border-radius: 20px;
+            color: black;
+
+            border-color: white;}
+
+            #d{
+                background-color: pink;
+                height: 40px;
+                width: 80px;
+                border-radius: 20px;
+                color: black;
+                border-color: white;
+            }
+.frase{
+     color: pink;
+    font-size: 50px;
+    font-family: fantasy;
+}
+            
+#timer{
+    color: pink;
+}
+
+
+        
+
+
+
+    </style>
+</head>
+<body>
+    
+    
+     
+    <div class="painel">
+    
+
+ <p class="frase">Tempo Juntos</p>
+ 
+
+ <button id="m">Maria</button>
+
+   <h1><div id="timer"></div></h1>
+
+   <button id="d">Daniel</button>
+         
+
+    </div>
+
+    
+     <script>
+    const startDate = new Date("2026-01-05T00:00:00");
+
+    function updateTimer() {
+      const now = new Date();
+      const diff = now - startDate;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
+      const minutes = Math.floor(diff / (1000 * 60)) % 60;
+      const seconds = Math.floor(diff / 1000) % 60;
+
+      document.getElementById("timer").innerHTML =
+        `${days} dias ${hours}h ${minutes}m ${seconds}s ❤️`;
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+  </script>
+
+</body>
+</html>
